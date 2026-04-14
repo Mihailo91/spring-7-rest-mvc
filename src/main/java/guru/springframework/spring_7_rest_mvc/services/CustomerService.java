@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface CustomerService {
+    void deleteById(UUID customerId);
     void updateCustomerById(UUID customerId, Customer customer);
     Customer saveCustomer(Customer customer);
     List<Customer> getCustomers();

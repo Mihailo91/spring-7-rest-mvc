@@ -47,6 +47,17 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
+    public void deleteById(UUID customerId) {
+        Customer existing = customers.get(customerId);
+
+        if (existing == null) {
+            throw new IllegalArgumentException("Customer with id " + customerId + " does not exist");
+        }
+
+        customers.remove(customerId);
+    }
+
+    @Override
     public void updateCustomerById(UUID customerId, Customer customer) {
 
         Customer existing = customers.get(customerId);

@@ -3,7 +3,6 @@ package guru.springframework.spring_7_rest_mvc.controller;
 import guru.springframework.spring_7_rest_mvc.model.Customer;
 import guru.springframework.spring_7_rest_mvc.services.CustomerService;
 import lombok.AllArgsConstructor;
-import org.apache.coyote.Request;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +17,12 @@ import java.util.UUID;
 public class CustomerController {
 
     private final CustomerService customerService;
+
+    @DeleteMapping("{customerId}")
+    public ResponseEntity deleteById(@PathVariable("customerId") UUID customerId) {
+        customerService.deleteById(customerId);
+        return new ResponseEntity(HttpStatus.NO_CONTENT);
+    }
 
     @PutMapping("{customerId}")
     public ResponseEntity update(@PathVariable("customerId") UUID customerId, @RequestBody Customer customer) {
