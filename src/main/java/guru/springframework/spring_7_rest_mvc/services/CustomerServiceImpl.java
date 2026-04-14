@@ -3,6 +3,7 @@ package guru.springframework.spring_7_rest_mvc.services;
 import guru.springframework.spring_7_rest_mvc.model.Customer;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -44,6 +45,26 @@ public class CustomerServiceImpl implements CustomerService {
         customers.put(customer2.getId(), customer2);
         customers.put(customer3.getId(), customer3);
 
+    }
+
+    @Override
+    public void patchCustomerById(UUID customerId, Customer customer) {
+        Customer existing = customers.get(customerId);
+
+        if (existing == null) {
+            throw new IllegalArgumentException("Customer with id " + customerId + " does not exist");
+        }
+
+        if (StringUtils.hasText(customer.getName())) {
+            existing.setName(customer.getName());
+        }
+        if (customer.getVersion() != 0) {
+            existing.setVersion(customer.getVersion());
+        }
+
+        existing.setLastModifiedDate(customer.getLastModifiedDate());
+
+        customers.put(customerId, existing);
     }
 
     @Override

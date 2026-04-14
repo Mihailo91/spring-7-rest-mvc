@@ -4,6 +4,7 @@ import guru.springframework.spring_7_rest_mvc.model.Beer;
 import guru.springframework.spring_7_rest_mvc.model.BeerStyle;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -55,6 +56,34 @@ public class BeerServiceImpl implements BeerService {
         beerMap.put(beer1.getId(), beer1);
         beerMap.put(beer2.getId(), beer2);
         beerMap.put(beer3.getId(), beer3);
+    }
+
+    @Override
+    public void patchById(UUID beerId, Beer beer) {
+        Beer existing = beerMap.get(beerId);
+
+        if (existing == null) {
+            throw new IllegalArgumentException("Beer with id " + beerId + " does not exist");
+        }
+        if (StringUtils.hasText(beer.getBeerName())) {
+            existing.setBeerName(beer.getBeerName());
+        }
+        if (StringUtils.hasText(String.valueOf(beer.getBeerStyle()))) {
+            existing.setBeerStyle(beer.getBeerStyle());
+        }
+        if (StringUtils.hasText(beer.getUpc())) {
+            existing.setUpc(beer.getUpc());
+        }
+        if (beer.getPrice() != BigDecimal.ZERO) {
+            existing.setPrice(beer.getPrice());
+        }
+
+        if (existing.getQuantityOnHand() != 0) {
+            existing.setQuantityOnHand(beer.getQuantityOnHand());
+        }
+        existing.setUpdateDate(LocalDateTime.now());
+
+        beerMap.put(beerId, existing);
     }
 
     @Override
