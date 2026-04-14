@@ -2,7 +2,6 @@ package guru.springframework.spring_7_rest_mvc.controller;
 
 import guru.springframework.spring_7_rest_mvc.model.Customer;
 import guru.springframework.spring_7_rest_mvc.services.CustomerService;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
