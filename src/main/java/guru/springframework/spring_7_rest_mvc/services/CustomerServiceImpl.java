@@ -15,16 +15,16 @@ public class CustomerServiceImpl implements CustomerService {
 
     private HashMap<UUID, Customer> customers;
 
-    public CustomerServiceImpl(){
-       this.customers = new HashMap<>();
+    public CustomerServiceImpl() {
+        this.customers = new HashMap<>();
 
-       Customer customer1 = Customer.builder()
-               .id(UUID.randomUUID())
-               .name("Customer 1")
-               .version(1)
-               .createdDate(LocalDateTime.now())
-               .lastModifiedDate(LocalDateTime.now())
-               .build();
+        Customer customer1 = Customer.builder()
+                .id(UUID.randomUUID())
+                .name("Customer 1")
+                .version(1)
+                .createdDate(LocalDateTime.now())
+                .lastModifiedDate(LocalDateTime.now())
+                .build();
         Customer customer2 = Customer.builder()
                 .id(UUID.randomUUID())
                 .name("Customer 1")
@@ -44,6 +44,22 @@ public class CustomerServiceImpl implements CustomerService {
         customers.put(customer2.getId(), customer2);
         customers.put(customer3.getId(), customer3);
 
+    }
+
+    @Override
+    public void updateCustomerById(UUID customerId, Customer customer) {
+
+        Customer existing = customers.get(customerId);
+
+        if (existing == null) {
+            throw new IllegalArgumentException("Customer with id " + customerId + " does not exist");
+        }
+
+        existing.setName(customer.getName());
+        existing.setVersion(customer.getVersion());
+        existing.setLastModifiedDate(customer.getLastModifiedDate());
+
+        customers.put(customerId, existing);
     }
 
     @Override
