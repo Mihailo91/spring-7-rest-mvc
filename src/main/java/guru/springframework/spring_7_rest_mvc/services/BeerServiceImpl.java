@@ -15,7 +15,7 @@ public class BeerServiceImpl implements BeerService {
 
     private Map<UUID, Beer> beerMap;
 
-    public BeerServiceImpl(){
+    public BeerServiceImpl() {
         this.beerMap = new HashMap<>();
 
         Beer beer1 = Beer.builder()
@@ -58,9 +58,24 @@ public class BeerServiceImpl implements BeerService {
     }
 
     @Override
+    public void deleteBeer(UUID beerId) {
+        Beer existing = beerMap.get(beerId);
+
+        if (existing == null) {
+            throw new IllegalArgumentException("Beer with id " + beerId + " does not exist");
+        }
+
+        beerMap.remove(beerId);
+    }
+
+    @Override
     public void updateBeerById(UUID beerId, Beer beer) {
 
         Beer existing = beerMap.get(beerId);
+
+        if (existing == null) {
+            throw new IllegalArgumentException("Beer with id " + beerId + " does not exist");
+        }
         existing.setBeerName(beer.getBeerName());
         existing.setBeerStyle(beer.getBeerStyle());
         existing.setUpc(beer.getUpc());

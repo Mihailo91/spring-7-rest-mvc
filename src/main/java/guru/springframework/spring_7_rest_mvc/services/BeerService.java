@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface BeerService {
+    void deleteBeer(UUID beerId);
     void updateBeerById(UUID beerId, Beer beer);
     Beer saveBeer(Beer beer);
     List<Beer> getAllBeers();
