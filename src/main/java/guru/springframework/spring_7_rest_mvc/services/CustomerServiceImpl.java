@@ -1,6 +1,7 @@
 package guru.springframework.spring_7_rest_mvc.services;
 
 import guru.springframework.spring_7_rest_mvc.model.Customer;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -43,6 +44,21 @@ public class CustomerServiceImpl implements CustomerService {
         customers.put(customer2.getId(), customer2);
         customers.put(customer3.getId(), customer3);
 
+    }
+
+    @Override
+    public Customer saveCustomer(Customer customer) {
+        Customer savedCustomer = Customer.builder()
+                .id(UUID.randomUUID())
+                .name(customer.getName())
+                .version(customer.getVersion())
+                .createdDate(LocalDateTime.now())
+                .lastModifiedDate(LocalDateTime.now())
+                .build();
+
+        customers.put(savedCustomer.getId(), savedCustomer);
+
+        return savedCustomer;
     }
 
     @Override
