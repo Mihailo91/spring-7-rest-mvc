@@ -10,6 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.Rollback;
 
 import java.util.List;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
@@ -52,7 +53,8 @@ class BeerControllerIT {
     @Transactional
     @Test
     void testEmptyList() {
-        beerRepository.deleteAll();;
+        beerRepository.deleteAll();
+        ;
 
         List<BeerDTO> dtos = beerController.getAllBeers();
 
@@ -61,5 +63,18 @@ class BeerControllerIT {
 
     @Test
     void getBeerById() {
+
+        Beer beer = beerRepository.findAll().get(0);
+        BeerDTO beerDTO = beerController.getBeerById(beer.getId());
+
+        assertThat(beerDTO).isNotNull();
+    }
+
+    @Test
+    void testBeerIdNotFound() {
+        assertThrows(NotFoundException.class, () ->
+        {
+            beerController.getBeerById(UUID.randomUUID());
+        });
     }
 }
