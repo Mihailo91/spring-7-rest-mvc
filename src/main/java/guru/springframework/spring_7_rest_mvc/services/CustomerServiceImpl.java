@@ -75,7 +75,7 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void updateCustomerById(UUID customerId, CustomerDTO customer) {
+    public Optional<CustomerDTO> updateCustomerById(UUID customerId, CustomerDTO customer) {
 
         CustomerDTO existing = customers.get(customerId);
 
@@ -88,6 +88,8 @@ public class CustomerServiceImpl implements CustomerService {
         existing.setLastModifiedDate(customer.getLastModifiedDate());
 
         customers.put(customerId, existing);
+
+        return Optional.of(existing);
     }
 
     @Override

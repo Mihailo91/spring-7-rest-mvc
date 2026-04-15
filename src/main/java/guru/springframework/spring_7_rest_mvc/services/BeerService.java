@@ -10,7 +10,7 @@ public interface BeerService {
 
     void patchById(UUID beerId, BeerDTO beer);
     void deleteBeer(UUID beerId);
-    void updateBeerById(UUID beerId, BeerDTO beer);
+    Optional<BeerDTO> updateBeerById(UUID beerId, BeerDTO beer);
     BeerDTO saveBeer(BeerDTO beer);
     List<BeerDTO> getAllBeers();
     Optional<BeerDTO> getBeerById(UUID id);
