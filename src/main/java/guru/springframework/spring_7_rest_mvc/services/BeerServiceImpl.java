@@ -87,7 +87,7 @@ public class BeerServiceImpl implements BeerService {
     }
 
     @Override
-    public void deleteBeer(UUID beerId) {
+    public boolean deleteBeer(UUID beerId) {
         BeerDTO existing = beerMap.get(beerId);
 
         if (existing == null) {
@@ -95,6 +95,8 @@ public class BeerServiceImpl implements BeerService {
         }
 
         beerMap.remove(beerId);
+
+        return true;
     }
 
     @Override

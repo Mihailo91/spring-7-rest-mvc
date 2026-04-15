@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public interface CustomerService {
     void patchCustomerById(UUID customerId, CustomerDTO customer);
-    void deleteById(UUID customerId);
+    boolean deleteById(UUID customerId);
     Optional<CustomerDTO> updateCustomerById(UUID customerId, CustomerDTO customer);
     CustomerDTO saveCustomer(CustomerDTO customer);
     List<CustomerDTO> getCustomers();

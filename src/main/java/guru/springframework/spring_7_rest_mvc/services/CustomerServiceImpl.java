@@ -64,7 +64,7 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void deleteById(UUID customerId) {
+    public boolean deleteById(UUID customerId) {
         CustomerDTO existing = customers.get(customerId);
 
         if (existing == null) {
@@ -72,6 +72,8 @@ public class CustomerServiceImpl implements CustomerService {
         }
 
         customers.remove(customerId);
+
+        return true;
     }
 
     @Override

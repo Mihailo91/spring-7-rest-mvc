@@ -1,9 +1,7 @@
 package guru.springframework.spring_7_rest_mvc.controller;
 
-import guru.springframework.spring_7_rest_mvc.entities.Beer;
 import guru.springframework.spring_7_rest_mvc.entities.Customer;
 import guru.springframework.spring_7_rest_mvc.mappers.CustomerMapper;
-import guru.springframework.spring_7_rest_mvc.model.BeerDTO;
 import guru.springframework.spring_7_rest_mvc.model.CustomerDTO;
 import guru.springframework.spring_7_rest_mvc.repositories.CustomerRepository;
 import jakarta.transaction.Transactional;
@@ -19,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
 class CustomerControllerIT {
@@ -38,11 +36,26 @@ class CustomerControllerIT {
     }
 
     @Test
-    void deleteById() {
+    void deletecUSTOMERByIdNotFound() {
+        assertThrows(NotFoundException.class, () -> {
+            customerController.deleteById(UUID.randomUUID());
+        });
+    }
+
+    @Transactional
+    @Rollback
+    @Test
+    void deleteCustomer() {
+        Customer customer = customerRepository.findAll().get(0);
+
+        ResponseEntity responseEntity = customerController.deleteById(customer.getId());
+        assertThat(responseEntity.getStatusCode()).isEqualTo(HttpStatus.NO_CONTENT);
+
+        assertThat(customerRepository.findById(customer.getId())).isEmpty();
     }
 
     @Test
-    void updateTestNotFound(){
+    void updateTestNotFound() {
         assertThrows(NotFoundException.class, () -> {
             customerController.update(UUID.randomUUID(), CustomerDTO.builder().build());
         });
@@ -102,7 +115,7 @@ class CustomerControllerIT {
     @Transactional
     @Rollback
     @Test
-    void testEmptyList(){
+    void testEmptyList() {
         customerRepository.deleteAll();
 
         List<CustomerDTO> customerList = customerController.getCustomers();
@@ -123,7 +136,7 @@ class CustomerControllerIT {
     @Test
     void getCustomerByIdnotFound() {
 
-        assertThrows(NotFoundException.class, () ->{
+        assertThrows(NotFoundException.class, () -> {
             customerController.getCustomerById(UUID.randomUUID());
         });
     }

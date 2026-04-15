@@ -27,8 +27,13 @@ public class BeerServiceJPA implements BeerService {
     }
 
     @Override
-    public void deleteBeer(UUID beerId) {
-
+    public boolean deleteBeer(UUID beerId) {
+        if (beerRepository.existsById(beerId)) {
+            beerRepository.deleteById(beerId);
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override

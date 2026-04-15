@@ -77,8 +77,10 @@ class CustomerControllerTest {
     }
 
     @Test
-    void testDeleteBeer() throws Exception {
+    void testDeleteCustomer() throws Exception {
         CustomerDTO customer = customerServiceImpl.getCustomers().get(0);
+
+        given(customerService.deleteById(any())).willReturn(true);
 
         mockMvc.perform(delete(CustomerController.CUSTOMER_PATH_ID, customer.getId())
                         .accept(MediaType.APPLICATION_JSON)
