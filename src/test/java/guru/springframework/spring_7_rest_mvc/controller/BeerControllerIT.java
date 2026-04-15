@@ -1,0 +1,65 @@
+package guru.springframework.spring_7_rest_mvc.controller;
+
+import guru.springframework.spring_7_rest_mvc.entities.Beer;
+import guru.springframework.spring_7_rest_mvc.model.BeerDTO;
+import guru.springframework.spring_7_rest_mvc.repositories.BeerRepository;
+import jakarta.transaction.Transactional;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.Rollback;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest // loads full spring context
+class BeerControllerIT {
+
+
+    @Autowired
+    BeerController beerController;
+
+    @Autowired
+    BeerRepository beerRepository;
+
+    @Test
+    void patchById() {
+    }
+
+    @Test
+    void deleteBeer() {
+    }
+
+    @Test
+    void updateById() {
+    }
+
+    @Test
+    void handlePost() {
+    }
+
+
+    @Test
+    void getAllBeers() {
+        List<BeerDTO> dtos = beerController.getAllBeers();
+
+        assertThat(dtos.size()).isEqualTo(3);
+    }
+
+    @Rollback
+    @Transactional
+    @Test
+    void testEmptyList() {
+        beerRepository.deleteAll();;
+
+        List<BeerDTO> dtos = beerController.getAllBeers();
+
+        assertThat(dtos.size()).isEqualTo(0);
+    }
+
+    @Test
+    void getBeerById() {
+    }
+}
