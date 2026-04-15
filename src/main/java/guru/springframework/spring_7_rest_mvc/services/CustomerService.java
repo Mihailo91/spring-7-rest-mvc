@@ -4,6 +4,7 @@ import guru.springframework.spring_7_rest_mvc.model.Customer;
 import org.springframework.http.ResponseEntity;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface CustomerService {
@@ -12,5 +13,5 @@ public interface CustomerService {
     void updateCustomerById(UUID customerId, Customer customer);
     Customer saveCustomer(Customer customer);
     List<Customer> getCustomers();
-    Customer getCustomerById(UUID id);
+    Optional<Customer> getCustomerById(UUID id);
 }

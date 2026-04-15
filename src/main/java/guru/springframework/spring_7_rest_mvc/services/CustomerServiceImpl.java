@@ -1,15 +1,11 @@
 package guru.springframework.spring_7_rest_mvc.services;
 
 import guru.springframework.spring_7_rest_mvc.model.Customer;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 public class CustomerServiceImpl implements CustomerService {
@@ -115,7 +111,7 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public Customer getCustomerById(UUID id) {
-        return customers.get(id);
+    public Optional<Customer> getCustomerById(UUID id) {
+        return Optional.of(customers.get(id));
     }
 }

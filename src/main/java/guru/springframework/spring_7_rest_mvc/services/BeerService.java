@@ -3,6 +3,7 @@ package guru.springframework.spring_7_rest_mvc.services;
 import guru.springframework.spring_7_rest_mvc.model.Beer;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface BeerService {
@@ -12,6 +13,6 @@ public interface BeerService {
     void updateBeerById(UUID beerId, Beer beer);
     Beer saveBeer(Beer beer);
     List<Beer> getAllBeers();
-    Beer getBeerById(UUID id);
+    Optional<Beer> getBeerById(UUID id);
 
 }

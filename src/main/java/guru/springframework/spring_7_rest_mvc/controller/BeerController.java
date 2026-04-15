@@ -64,6 +64,6 @@ public class BeerController {
     public Beer getBeerById(@PathVariable("beerId") UUID beerId) {
         log.debug("Get Beer by ID if controller was called");
 
-        return beerService.getBeerById(beerId);
+        return beerService.getBeerById(beerId).orElseThrow(NotFoundException::new);
     }
 }
