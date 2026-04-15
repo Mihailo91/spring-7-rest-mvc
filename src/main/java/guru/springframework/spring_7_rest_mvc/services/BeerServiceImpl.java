@@ -1,6 +1,6 @@
 package guru.springframework.spring_7_rest_mvc.services;
 
-import guru.springframework.spring_7_rest_mvc.model.Beer;
+import guru.springframework.spring_7_rest_mvc.model.BeerDTO;
 import guru.springframework.spring_7_rest_mvc.model.BeerStyle;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -14,12 +14,12 @@ import java.util.*;
 @Slf4j
 public class BeerServiceImpl implements BeerService {
 
-    private Map<UUID, Beer> beerMap;
+    private Map<UUID, BeerDTO> beerMap;
 
     public BeerServiceImpl() {
         this.beerMap = new HashMap<>();
 
-        Beer beer1 = Beer.builder()
+        BeerDTO beer1 = BeerDTO.builder()
                 .id(UUID.randomUUID())
                 .beerName("Zajecarsko")
                 .version(1)
@@ -30,7 +30,7 @@ public class BeerServiceImpl implements BeerService {
                 .createdDate(LocalDateTime.now())
                 .updateDate(LocalDateTime.now())
                 .build();
-        Beer beer2 = Beer.builder()
+        BeerDTO beer2 = BeerDTO.builder()
                 .id(UUID.randomUUID())
                 .beerName("Niksicno")
                 .version(1)
@@ -41,7 +41,7 @@ public class BeerServiceImpl implements BeerService {
                 .createdDate(LocalDateTime.now())
                 .updateDate(LocalDateTime.now())
                 .build();
-        Beer beer3 = Beer.builder()
+        BeerDTO beer3 = BeerDTO.builder()
                 .id(UUID.randomUUID())
                 .beerName("Jelen")
                 .version(1)
@@ -59,8 +59,8 @@ public class BeerServiceImpl implements BeerService {
     }
 
     @Override
-    public void patchById(UUID beerId, Beer beer) {
-        Beer existing = beerMap.get(beerId);
+    public void patchById(UUID beerId, BeerDTO beer) {
+        BeerDTO existing = beerMap.get(beerId);
 
         if (existing == null) {
             throw new IllegalArgumentException("Beer with id " + beerId + " does not exist");
@@ -88,7 +88,7 @@ public class BeerServiceImpl implements BeerService {
 
     @Override
     public void deleteBeer(UUID beerId) {
-        Beer existing = beerMap.get(beerId);
+        BeerDTO existing = beerMap.get(beerId);
 
         if (existing == null) {
             throw new IllegalArgumentException("Beer with id " + beerId + " does not exist");
@@ -98,9 +98,9 @@ public class BeerServiceImpl implements BeerService {
     }
 
     @Override
-    public void updateBeerById(UUID beerId, Beer beer) {
+    public void updateBeerById(UUID beerId, BeerDTO beer) {
 
-        Beer existing = beerMap.get(beerId);
+        BeerDTO existing = beerMap.get(beerId);
 
         if (existing == null) {
             throw new IllegalArgumentException("Beer with id " + beerId + " does not exist");
@@ -116,8 +116,8 @@ public class BeerServiceImpl implements BeerService {
     }
 
     @Override
-    public Beer saveBeer(Beer beer) {
-        Beer savedBeer = Beer.builder()
+    public BeerDTO saveBeer(BeerDTO beer) {
+        BeerDTO savedBeer = BeerDTO.builder()
                 .id(UUID.randomUUID())
                 .createdDate(LocalDateTime.now())
                 .updateDate(LocalDateTime.now())
@@ -134,12 +134,12 @@ public class BeerServiceImpl implements BeerService {
     }
 
     @Override
-    public List<Beer> getAllBeers() {
+    public List<BeerDTO> getAllBeers() {
         return new ArrayList<>(beerMap.values());
     }
 
     @Override
-    public Optional<Beer> getBeerById(UUID id) {
+    public Optional<BeerDTO> getBeerById(UUID id) {
         log.debug("Get Beer id if service was called");
         return Optional.of(beerMap.get(id));
     }
