@@ -54,10 +54,7 @@ class BeerControllerIT {
     @Test
     void testEmptyList() {
         beerRepository.deleteAll();
-        ;
-
         List<BeerDTO> dtos = beerController.getAllBeers();
-
         assertThat(dtos.size()).isEqualTo(0);
     }
 
