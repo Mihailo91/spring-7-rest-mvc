@@ -24,7 +24,7 @@ public class BeerController {
     private final BeerService beerService;
 
     @PatchMapping(BEER_PATH_ID)
-    public ResponseEntity patchById(@PathVariable("beerId") UUID beerId, @RequestBody BeerDTO beer) {
+    public ResponseEntity patchById(@PathVariable("beerId") UUID beerId, @Validated @RequestBody BeerDTO beer) {
 
         beerService.patchById(beerId, beer);
 
