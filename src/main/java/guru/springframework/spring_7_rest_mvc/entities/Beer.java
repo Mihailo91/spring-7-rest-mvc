@@ -4,6 +4,7 @@ import guru.springframework.spring_7_rest_mvc.model.BeerStyle;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 import org.hibernate.annotations.UuidGenerator;
 
@@ -29,6 +30,8 @@ public class Beer {
 
     @NotBlank
     @NotNull
+    @Size(min = 1, max = 50)// validation constraint
+    @Column(length = 50) // database constraint
     private String beerName;
 
     @NotNull
