@@ -106,6 +106,22 @@ class BeerControllerTest {
     }
 
     @Test
+    void testCreateNewBeerNullBeerName() throws Exception {
+        BeerDTO beer = beerServiceImpl.getAllBeers().get(0);
+        beer.setId(null);
+        beer.setBeerName(null);
+        beer.setVersion(null);
+
+        given(beerService.saveBeer(any(BeerDTO.class))).willReturn(beerServiceImpl.getAllBeers().get(1));
+
+        mockMvc.perform(post(BeerController.BEER_PATH)
+                        .accept(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(beer)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void testCreateNewBeer() throws Exception {
         BeerDTO beer = beerServiceImpl.getAllBeers().get(0);
         beer.setId(null);
