@@ -16,6 +16,11 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.core.Is.is;
 import static org.mockito.ArgumentMatchers.any;
@@ -23,11 +28,6 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
 
 //@SpringBootTest
 @WebMvcTest(BeerController.class) //If we dont set controller it will injects all controllers
@@ -106,11 +106,29 @@ class BeerControllerTest {
     }
 
     @Test
+    void testUpdateBeerBlankName() throws Exception {
+        BeerDTO beer = beerServiceImpl.getAllBeers().get(0);
+        beer.setBeerName(null);
+
+        given(beerService.updateBeerById(any(), any())).willReturn(Optional.of(beer));
+
+        mockMvc.perform(put(BeerController.BEER_PATH_ID, beer.getId())
+                        .accept(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(beer)))
+                .andExpect(jsonPath("$.length()", is(2)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void testCreateNewBeerNullBeerName() throws Exception {
         BeerDTO beer = beerServiceImpl.getAllBeers().get(0);
         beer.setId(null);
         beer.setBeerName(null);
         beer.setVersion(null);
+        beer.setBeerStyle(null);
+        beer.setUpc(null);
+        beer.setPrice(null);
 
         given(beerService.saveBeer(any(BeerDTO.class))).willReturn(beerServiceImpl.getAllBeers().get(1));
 
@@ -118,7 +136,9 @@ class BeerControllerTest {
                         .accept(MediaType.APPLICATION_JSON)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(beer)))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.length()", is(6)))
+                .andReturn();
     }
 
     @Test
