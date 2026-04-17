@@ -1,6 +1,7 @@
 package guru.springframework.spring_7_rest_mvc.controller;
 
 import guru.springframework.spring_7_rest_mvc.model.BeerDTO;
+import guru.springframework.spring_7_rest_mvc.model.BeerStyle;
 import guru.springframework.spring_7_rest_mvc.services.BeerService;
 import guru.springframework.spring_7_rest_mvc.services.BeerServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
@@ -63,6 +64,9 @@ class BeerControllerTest {
 
         Map<String, Object> beerMap = new HashMap<>();
         beerMap.put("beerName", "Nwe Name");
+        beerMap.put("upc", "1234");
+        beerMap.put("beerStyle", BeerStyle.IPA);
+        beerMap.put("price", "12");
 
         mockMvc.perform(patch(BeerController.BEER_PATH_ID, beer.getId())
                         .accept(MediaType.APPLICATION_JSON)
