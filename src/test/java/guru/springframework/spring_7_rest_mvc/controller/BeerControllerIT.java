@@ -153,7 +153,7 @@ class BeerControllerIT {
 
     @Test
     void getAllBeers() {
-        List<BeerDTO> dtos = beerController.getAllBeers();
+        List<BeerDTO> dtos = beerController.getAllBeers(null);
 
         assertThat(dtos.size()).isEqualTo(2413);
     }
@@ -163,7 +163,7 @@ class BeerControllerIT {
     @Test
     void testEmptyList() {
         beerRepository.deleteAll();
-        List<BeerDTO> dtos = beerController.getAllBeers();
+        List<BeerDTO> dtos = beerController.getAllBeers(null);
         assertThat(dtos.size()).isEqualTo(0);
     }
 

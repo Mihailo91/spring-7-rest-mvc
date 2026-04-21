@@ -61,7 +61,7 @@ public class BeerController {
     }
 
     @GetMapping(BEER_PATH)
-    public List<BeerDTO> getAllBeers() {
+    public List<BeerDTO> getAllBeers(@RequestParam(required = false) String beerName) {
         return beerService.getAllBeers();
     }
 
