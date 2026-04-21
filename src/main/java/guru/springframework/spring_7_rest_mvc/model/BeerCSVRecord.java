@@ -2,6 +2,7 @@ package guru.springframework.spring_7_rest_mvc.model;
 
 import java.math.BigDecimal;
 
+import com.opencsv.bean.CsvBindByName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -9,23 +10,50 @@ import lombok.NoArgsConstructor;
 /**
  * Created by jt, Spring Framework Guru.
  */
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class BeerCSVRecord {
+    @CsvBindByName
     private Integer row;
-    private Integer count;
-    private String abv;
-    private String ibu;
-    private Integer id;
-    private String beer;
-    private String style;
-    private Integer breweryId;
-    private Float ounces;
-    private String style2;
-    private String count_y;
-    private String city;
-    private String state;
-    private String label;
 
+    @CsvBindByName(column = "count.x")
+    private Integer count;
+
+    @CsvBindByName
+    private String abv;
+
+    @CsvBindByName
+    private String ibu;
+
+    @CsvBindByName
+    private Integer id;
+
+    @CsvBindByName
+    private String beer;
+
+    @CsvBindByName
+    private String style;
+
+    @CsvBindByName(column = "brewery_id")
+    private Integer breweryId;
+
+    @CsvBindByName
+    private Float ounces;
+
+    @CsvBindByName
+    private String style2;
+
+    @CsvBindByName(column = "count.y")
+    private String count_y;
+
+    @CsvBindByName
+    private String city;
+
+    @CsvBindByName
+    private String state;
+
+    @CsvBindByName
+    private String label;
 }
