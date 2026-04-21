@@ -60,7 +60,6 @@ class BeerControllerIT {
         mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
     }
 
-
     @Test
     void testPatchBeerBadBeerName() throws Exception {
         Beer beer = beerRepository.findAll().get(0);
