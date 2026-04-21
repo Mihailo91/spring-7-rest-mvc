@@ -1,12 +1,15 @@
 package guru.springframework.spring_7_rest_mvc.services;
 
+import guru.springframework.spring_7_rest_mvc.entities.Beer;
 import guru.springframework.spring_7_rest_mvc.mappers.BeerMapper;
 import guru.springframework.spring_7_rest_mvc.model.BeerDTO;
 import guru.springframework.spring_7_rest_mvc.repositories.BeerRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -63,7 +66,14 @@ public class BeerServiceJPA implements BeerService {
 
     @Override
     public List<BeerDTO> getAllBeers(String beerName) {
-        return beerRepository.findAll()
+        List<Beer> beerList;
+        if (StringUtils.hasText(beerName) {
+            beerList = listBeersByName(beerName);
+        } else{
+            beerList = beerRepository.findAll();
+        }
+
+        return beerList
                 .stream()
                 .map(beerMapper::beerToBeerDto)
                 .collect(Collectors.toList());
@@ -73,5 +83,9 @@ public class BeerServiceJPA implements BeerService {
     public Optional<BeerDTO> getBeerById(UUID id) {
 
         return Optional.ofNullable(beerMapper.beerToBeerDto(beerRepository.findById(id).orElse(null)));
+    }
+
+    private List<Beer> listBeersByName(String beerName) {
+        return new ArrayList<>();
     }
 }

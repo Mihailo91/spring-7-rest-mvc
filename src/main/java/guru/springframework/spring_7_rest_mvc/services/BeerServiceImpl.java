@@ -1,5 +1,6 @@
 package guru.springframework.spring_7_rest_mvc.services;
 
+import guru.springframework.spring_7_rest_mvc.entities.Beer;
 import guru.springframework.spring_7_rest_mvc.model.BeerDTO;
 import guru.springframework.spring_7_rest_mvc.model.BeerStyle;
 import lombok.extern.slf4j.Slf4j;
