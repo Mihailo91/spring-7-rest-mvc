@@ -12,7 +12,7 @@ public interface BeerService {
     boolean deleteBeer(UUID beerId);
     Optional<BeerDTO> updateBeerById(UUID beerId, BeerDTO beer);
     BeerDTO saveBeer(BeerDTO beer);
-    List<BeerDTO> getAllBeers();
+    List<BeerDTO> getAllBeers(String beerName);
     Optional<BeerDTO> getBeerById(UUID id);
 
 }
