@@ -37,8 +37,8 @@ public class Beer {
     @Column(length = 50) // database constraint
     private String beerName;
 
-    @JdbcTypeCode(SqlTypes.TINYINT)
     @NotNull
+    @JdbcTypeCode(value = SqlTypes.SMALLINT)
     private BeerStyle beerStyle;
 
     @NotBlank
