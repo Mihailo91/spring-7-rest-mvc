@@ -11,4 +11,5 @@ public interface BeerRepository extends JpaRepository<Beer, UUID> {
 //    JpaRepository have flushing - because of that we dont use crud repository
     List<Beer> findByBeerNameIsLikeIgnoreCase(String beerName);
     List<Beer> findByBeerStyle(BeerStyle beerStyles);
+    List<Beer> findByBeerNameIsLikeIgnoreCaseAndBeerStyle(String s, BeerStyle beerStyle);
 }

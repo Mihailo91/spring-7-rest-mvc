@@ -65,14 +65,23 @@ public class BeerServiceJPA implements BeerService {
     }
 
     @Override
-    public List<BeerDTO> getAllBeers(String beerName, BeerStyle beerStyle) {
+    public List<BeerDTO> getAllBeers(String beerName, BeerStyle beerStyle, Boolean showInventory) {
         List<Beer> beerList;
         if (StringUtils.hasText(beerName) && beerStyle == null) {
             beerList = listBeersByName(beerName);
         } else if (!StringUtils.hasText(beerName) && beerStyle != null) {
             beerList = listBeersByBeerStyle(beerStyle);
+        } else if (StringUtils.hasText(beerName) && beerStyle != null) {
+            beerList = listBeersByBeerNameAndBeerStyle(beerName, beerStyle);
         } else {
             beerList = beerRepository.findAll();
+        }
+
+
+        if (showInventory != null && !showInventory) {
+            beerList.forEach(beer -> {
+                beer.setQuantityOnHand(null);
+            });
         }
 
         return beerList
@@ -93,5 +102,9 @@ public class BeerServiceJPA implements BeerService {
 
     private List<Beer> listBeersByBeerStyle(BeerStyle beerStyle) {
         return beerRepository.findByBeerStyle(beerStyle);
+    }
+
+    private List<Beer> listBeersByBeerNameAndBeerStyle(String beerName, BeerStyle beerStyle) {
+        return beerRepository.findByBeerNameIsLikeIgnoreCaseAndBeerStyle("%" + beerName + "%", beerStyle);
     }
 }
