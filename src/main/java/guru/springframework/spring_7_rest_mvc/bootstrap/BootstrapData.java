@@ -39,7 +39,6 @@ public class BootstrapData implements CommandLineRunner {
 
         System.out.println("Beers found with findAll():" + beerRepository.count());
         System.out.println("Customers found with findAll():" + customerRepository.count());
-
     }
 
     private void loadBeerData() {
@@ -50,8 +49,6 @@ public class BootstrapData implements CommandLineRunner {
                     .upc("111234")
                     .price(new BigDecimal(12.99))
                     .quantityOnHand(122)
-                    .createdDate(LocalDateTime.now())
-                    .updateDate(LocalDateTime.now())
                     .build();
 
             Beer beer2 = Beer.builder()
@@ -61,8 +58,6 @@ public class BootstrapData implements CommandLineRunner {
                     .upc("1112345")
                     .price(new BigDecimal(14.99))
                     .quantityOnHand(122)
-                    .createdDate(LocalDateTime.now())
-                    .updateDate(LocalDateTime.now())
                     .build();
 
             Beer beer3 = Beer.builder()
@@ -71,8 +66,6 @@ public class BootstrapData implements CommandLineRunner {
                     .upc("111234")
                     .price(new BigDecimal(12.99))
                     .quantityOnHand(122)
-                    .createdDate(LocalDateTime.now())
-                    .updateDate(LocalDateTime.now())
                     .build();
 
             beerRepository.saveAll(Arrays.asList(beer1, beer2, beer3));
@@ -84,18 +77,11 @@ public class BootstrapData implements CommandLineRunner {
         if (customerRepository.count() == 0) {
             Customer customer1 = Customer.builder()
                     .name("Customer 1")
-                    .createdDate(LocalDateTime.now())
-                    .updateDate(LocalDateTime.now())
                     .build();
             Customer customer2 = Customer.builder()
                     .name("Customer 1")
-                    .createdDate(LocalDateTime.now())
-                    .updateDate(LocalDateTime.now())
                     .build();
             Customer customer3 = Customer.builder()
-                    .name("Customer 1")
-                    .createdDate(LocalDateTime.now())
-                    .updateDate(LocalDateTime.now())
                     .build();
 
             customerRepository.saveAll(Arrays.asList(customer1, customer2, customer3));
@@ -129,14 +115,8 @@ public class BootstrapData implements CommandLineRunner {
                         .price(BigDecimal.TEN)
                         .upc(beerCSVRecord.getRow().toString())
                         .quantityOnHand(beerCSVRecord.getCount())
-                        .createdDate(LocalDateTime.now())
-                        .updateDate(LocalDateTime.now())
                         .build());
             });
-
-
         }
-
-
     }
 }
