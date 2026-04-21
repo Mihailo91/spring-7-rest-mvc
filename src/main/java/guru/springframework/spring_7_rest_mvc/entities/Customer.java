@@ -31,6 +31,8 @@ public class Customer {
 
     @Version
     private Integer version;
+
     private LocalDateTime createdDate;
-    private LocalDateTime lastModifiedDate;
+
+    private LocalDateTime updateDate;
 }
