@@ -3,6 +3,7 @@ package guru.springframework.spring_7_rest_mvc.controller;
 import guru.springframework.spring_7_rest_mvc.entities.Beer;
 import guru.springframework.spring_7_rest_mvc.mappers.BeerMapper;
 import guru.springframework.spring_7_rest_mvc.model.BeerDTO;
+import guru.springframework.spring_7_rest_mvc.model.BeerStyle;
 import guru.springframework.spring_7_rest_mvc.repositories.BeerRepository;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
@@ -58,14 +59,6 @@ class BeerControllerIT {
     void setUp() {
         //setting up mock mvc env with repositories and services injected
         mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
-    }
-
-    @Test
-    void testListBeersByName() throws Exception {
-        mockMvc.perform(get(BeerController.BEER_PATH)
-                .queryParam("beerName", "IPA"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.size()", is(336)));
     }
 
     @Test
@@ -153,7 +146,7 @@ class BeerControllerIT {
 
     @Test
     void getAllBeers() {
-        List<BeerDTO> dtos = beerController.getAllBeers(null);
+        List<BeerDTO> dtos = beerController.getAllBeers(null, null);
 
         assertThat(dtos.size()).isEqualTo(2413);
     }
@@ -163,8 +156,24 @@ class BeerControllerIT {
     @Test
     void testEmptyList() {
         beerRepository.deleteAll();
-        List<BeerDTO> dtos = beerController.getAllBeers(null);
+        List<BeerDTO> dtos = beerController.getAllBeers(null, null);
         assertThat(dtos.size()).isEqualTo(0);
+    }
+
+    @Test
+    void testListBeersByName() throws Exception {
+        mockMvc.perform(get(BeerController.BEER_PATH)
+                        .queryParam("beerName", "IPA"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.size()", is(336)));
+    }
+
+    @Test
+    void testListBeersByBeerStyle() throws Exception {
+        mockMvc.perform(get(BeerController.BEER_PATH)
+                        .queryParam("beerStyle", BeerStyle.IPA.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.size()", is(548)));
     }
 
     @Test

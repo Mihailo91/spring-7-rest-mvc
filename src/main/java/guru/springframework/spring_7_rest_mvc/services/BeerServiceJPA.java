@@ -3,13 +3,13 @@ package guru.springframework.spring_7_rest_mvc.services;
 import guru.springframework.spring_7_rest_mvc.entities.Beer;
 import guru.springframework.spring_7_rest_mvc.mappers.BeerMapper;
 import guru.springframework.spring_7_rest_mvc.model.BeerDTO;
+import guru.springframework.spring_7_rest_mvc.model.BeerStyle;
 import guru.springframework.spring_7_rest_mvc.repositories.BeerRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -65,10 +65,12 @@ public class BeerServiceJPA implements BeerService {
     }
 
     @Override
-    public List<BeerDTO> getAllBeers(String beerName) {
+    public List<BeerDTO> getAllBeers(String beerName, BeerStyle beerStyle) {
         List<Beer> beerList;
         if (StringUtils.hasText(beerName)) {
             beerList = listBeersByName(beerName);
+        } else if (StringUtils.hasText(String.valueOf(beerStyle))) {
+            beerList = listBeersByBeerStule(beerStyle);
         } else {
             beerList = beerRepository.findAll();
         }
@@ -87,5 +89,9 @@ public class BeerServiceJPA implements BeerService {
 
     private List<Beer> listBeersByName(String beerName) {
         return beerRepository.findByBeerNameIsLikeIgnoreCase("%" + beerName + "%");
+    }
+
+    private List<Beer> listBeersByBeerStule(BeerStyle beerStyle) {
+        return beerRepository.findByBeerStyle(beerStyle);
     }
 }

@@ -31,6 +31,12 @@ class BeerRepositoryTest {
     }
 
     @Test
+    void testGetBeerListByBeerStyle(){
+        List<Beer> list = beerRepository.findByBeerStyle(BeerStyle.IPA);
+        assertThat(list.size()).isEqualTo(548);
+    }
+
+    @Test
     void testSaveBeerBeerNameToLong() {
 
         assertThrows(ConstraintViolationException.class, () -> {

@@ -1,6 +1,7 @@
 package guru.springframework.spring_7_rest_mvc.controller;
 
 import guru.springframework.spring_7_rest_mvc.model.BeerDTO;
+import guru.springframework.spring_7_rest_mvc.model.BeerStyle;
 import guru.springframework.spring_7_rest_mvc.services.BeerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -61,8 +62,8 @@ public class BeerController {
     }
 
     @GetMapping(BEER_PATH)
-    public List<BeerDTO> getAllBeers(@RequestParam(required = false) String beerName) {
-        return beerService.getAllBeers(beerName);
+    public List<BeerDTO> getAllBeers(@RequestParam(required = false) String beerName, @RequestParam(required = false) BeerStyle beerStyle) {
+        return beerService.getAllBeers(beerName, beerStyle);
     }
 
     @GetMapping(BEER_PATH_ID)
