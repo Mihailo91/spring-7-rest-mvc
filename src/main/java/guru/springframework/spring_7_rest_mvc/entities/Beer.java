@@ -33,7 +33,7 @@ public class Beer {
 
     @NotBlank
     @NotNull
-    @Size(min = 1, max = 50)// validation constraint
+    @Size(max = 50)// validation constraint
     @Column(length = 50) // database constraint
     private String beerName;
 
@@ -43,6 +43,7 @@ public class Beer {
 
     @NotBlank
     @NotNull
+    @Size(max = 255)
     private String upc;
     private Integer quantityOnHand;
 
