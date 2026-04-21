@@ -1,5 +1,6 @@
 package guru.springframework.spring_7_rest_mvc.repositories;
 
+import guru.springframework.spring_7_rest_mvc.bootstrap.BootstrapData;
 import guru.springframework.spring_7_rest_mvc.entities.Beer;
 import guru.springframework.spring_7_rest_mvc.model.BeerStyle;
 import guru.springframework.spring_7_rest_mvc.services.BeerCsvServiceImpl;
@@ -10,15 +11,24 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @DataJpaTest
+@Import({BootstrapData.class, BeerCsvServiceImpl.class}) //it is not loaded automatically into test context
 class BeerRepositoryTest {
 
     @Autowired
     BeerRepository beerRepository;
+
+
+    @Test
+    void testGetBeerListByName(){
+        List<Beer> list = beerRepository.findByBeerNameIsLikeIgnoreCase("%IPA%");
+        assertThat(list.size()).isEqualTo(336);
+    }
 
     @Test
     void testSaveBeerBeerNameToLong() {

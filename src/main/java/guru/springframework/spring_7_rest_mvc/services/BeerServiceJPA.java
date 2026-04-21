@@ -67,9 +67,9 @@ public class BeerServiceJPA implements BeerService {
     @Override
     public List<BeerDTO> getAllBeers(String beerName) {
         List<Beer> beerList;
-        if (StringUtils.hasText(beerName) {
+        if (StringUtils.hasText(beerName)) {
             beerList = listBeersByName(beerName);
-        } else{
+        } else {
             beerList = beerRepository.findAll();
         }
 
