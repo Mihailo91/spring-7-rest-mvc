@@ -2,6 +2,7 @@ package guru.springframework.spring_7_rest_mvc.repositories;
 
 import guru.springframework.spring_7_rest_mvc.entities.Beer;
 import guru.springframework.spring_7_rest_mvc.entities.BeerOrder;
+import guru.springframework.spring_7_rest_mvc.entities.BeerOrderShipment;
 import guru.springframework.spring_7_rest_mvc.entities.Customer;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,6 +37,8 @@ class BeerOrderRepositoryTest {
     void testBeerOrders() {
         BeerOrder beerOrder = BeerOrder.builder()
                 .customerRef("Test Order")
+                .beerOrderShipment(BeerOrderShipment.builder()
+                        .trackingNumber("12345").build())
                 .customer(testCustomer)
                 .build();
 
