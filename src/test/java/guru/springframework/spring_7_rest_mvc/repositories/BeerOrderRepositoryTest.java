@@ -42,7 +42,9 @@ class BeerOrderRepositoryTest {
         // we should maintain both sides of relation.
         // we can manually set this by setting customer.setBeerOrder
         // OR we can use saveAndFlush
-        BeerOrder savedBeerOrder = beerOrderRepository.saveAndFlush(beerOrder);
+
+        //saveAndFlush can cause performance degragation
+        BeerOrder savedBeerOrder = beerOrderRepository.save(beerOrder);
 
         System.out.println(savedBeerOrder.getCustomerRef());
     }
