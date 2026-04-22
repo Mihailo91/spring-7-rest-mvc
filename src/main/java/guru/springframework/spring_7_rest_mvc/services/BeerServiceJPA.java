@@ -9,14 +9,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.stream.Collectors;
 
 @Primary
 @RequiredArgsConstructor
@@ -69,30 +68,27 @@ public class BeerServiceJPA implements BeerService {
     }
 
     @Override
-    public List<BeerDTO> getAllBeers(String beerName, BeerStyle beerStyle, Boolean showInventory, Integer pageNumber, Integer pageSize) {
+    public Page<BeerDTO> getAllBeers(String beerName, BeerStyle beerStyle, Boolean showInventory, Integer pageNumber, Integer pageSize) {
         PageRequest pageRequest = buildPageRequest(pageNumber, pageSize);
-        List<Beer> beerList;
+        Page<Beer> beerPage;
         if (StringUtils.hasText(beerName) && beerStyle == null) {
-            beerList = listBeersByName(beerName);
+            beerPage = listBeersByName(beerName, pageRequest);
         } else if (!StringUtils.hasText(beerName) && beerStyle != null) {
-            beerList = listBeersByBeerStyle(beerStyle);
+            beerPage = listBeersByBeerStyle(beerStyle, pageRequest);
         } else if (StringUtils.hasText(beerName) && beerStyle != null) {
-            beerList = listBeersByBeerNameAndBeerStyle(beerName, beerStyle);
+            beerPage = listBeersByBeerNameAndBeerStyle(beerName, beerStyle, pageRequest);
         } else {
-            beerList = beerRepository.findAll();
+            beerPage = beerRepository.findAll(pageRequest);
         }
 
 
         if (showInventory != null && !showInventory) {
-            beerList.forEach(beer -> {
+            beerPage.forEach(beer -> {
                 beer.setQuantityOnHand(null);
             });
         }
 
-        return beerList
-                .stream()
-                .map(beerMapper::beerToBeerDto)
-                .collect(Collectors.toList());
+        return beerPage.map(beerMapper::beerToBeerDto);
     }
 
     @Override
@@ -101,16 +97,16 @@ public class BeerServiceJPA implements BeerService {
         return Optional.ofNullable(beerMapper.beerToBeerDto(beerRepository.findById(id).orElse(null)));
     }
 
-    private List<Beer> listBeersByName(String beerName) {
-        return beerRepository.findByBeerNameIsLikeIgnoreCase("%" + beerName + "%");
+    private Page<Beer> listBeersByName(String beerName, Pageable pageable) {
+        return beerRepository.findByBeerNameIsLikeIgnoreCase("%" + beerName + "%", pageable);
     }
 
-    private List<Beer> listBeersByBeerStyle(BeerStyle beerStyle) {
-        return beerRepository.findByBeerStyle(beerStyle);
+    private Page<Beer> listBeersByBeerStyle(BeerStyle beerStyle, Pageable pageable) {
+        return beerRepository.findByBeerStyle(beerStyle, pageable);
     }
 
-    private List<Beer> listBeersByBeerNameAndBeerStyle(String beerName, BeerStyle beerStyle) {
-        return beerRepository.findByBeerNameIsLikeIgnoreCaseAndBeerStyle("%" + beerName + "%", beerStyle);
+    private Page<Beer> listBeersByBeerNameAndBeerStyle(String beerName, BeerStyle beerStyle, Pageable pageable) {
+        return beerRepository.findByBeerNameIsLikeIgnoreCaseAndBeerStyle("%" + beerName + "%", beerStyle, pageable);
     }
 
     public PageRequest buildPageRequest(Integer pageNumber, Integer pageSize) {
@@ -126,7 +122,7 @@ public class BeerServiceJPA implements BeerService {
         if (pageSize == null) {
             queryPageSize = DEFAULT_PAGE_SIZE;
         } else {
-            if (pageSize > 100) {
+            if (pageSize > 1000) {
                 queryPageSize = 1000;
             } else {
                 queryPageSize = pageSize;
