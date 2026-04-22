@@ -65,8 +65,10 @@ public class BeerController {
     public List<BeerDTO> getAllBeers(
             @RequestParam(required = false) String beerName,
             @RequestParam(required = false) BeerStyle beerStyle,
-            @RequestParam(required = false) boolean showInventory) {
-        return beerService.getAllBeers(beerName, beerStyle, showInventory);
+            @RequestParam(required = false) boolean showInventory,
+            @RequestParam(required = false) Integer pageNummber,
+            @RequestParam(required = false) Integer pageSize) {
+        return beerService.getAllBeers(beerName, beerStyle, showInventory, 1, 25);
     }
 
     @GetMapping(BEER_PATH_ID)
